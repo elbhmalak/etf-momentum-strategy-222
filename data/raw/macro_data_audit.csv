@@ -57,4 +57,4 @@ Real GDP,Spain,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0
 Real GDP,Sweden,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_gdp.csv
 Real GDP,Switzerland,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_gdp.csv
 Real GDP,United Kingdom,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_gdp.csv
-VSTOXX,Europe,STOXX,Monthly,1999-01-31,2016-02-29,206,324,63.58,0,118,0,0,0,0,Incomplete / Review required,macro_vstoxx.csv
+VSTOXX,Europe,Bloomberg,Monthly,2000-01-31,2025-12-31,312,312,100.0,0,0,0,0,0,0,Complete,macro_vstoxx.csv
