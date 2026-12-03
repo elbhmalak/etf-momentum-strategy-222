@@ -1,0 +1,60 @@
+Indicator,Country_or_Area,Source,Frequency,First_Date,Last_Date,Observations,Expected_Observations,Coverage_Pct,Missing_Values,Missing_Periods,Unexpected_Periods,Invalid_Dates,Invalid_Values,Duplicates,Status,File
+Policy rates,Euro Area,BIS,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_policy_rates.csv
+Policy rates,Sweden,BIS,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_policy_rates.csv
+Policy rates,Switzerland,BIS,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_policy_rates.csv
+Policy rates,United Kingdom,BIS,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_policy_rates.csv
+Long-term rates,Austria,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_long_term_rates.csv
+Long-term rates,Belgium,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_long_term_rates.csv
+Long-term rates,France,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_long_term_rates.csv
+Long-term rates,Germany,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_long_term_rates.csv
+Long-term rates,Italy,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_long_term_rates.csv
+Long-term rates,Netherlands,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_long_term_rates.csv
+Long-term rates,Spain,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_long_term_rates.csv
+Long-term rates,Sweden,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_long_term_rates.csv
+Long-term rates,Switzerland,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_long_term_rates.csv
+Long-term rates,United Kingdom,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_long_term_rates.csv
+Inflation,Austria,Eurostat via FRED,Monthly,1998-01-01,2025-12-01,336,336,100.0,0,0,0,0,0,0,Complete,macro_inflation.csv
+Inflation,Belgium,Eurostat via FRED,Monthly,1998-01-01,2025-12-01,336,336,100.0,0,0,0,0,0,0,Complete,macro_inflation.csv
+Inflation,France,Eurostat via FRED,Monthly,1998-01-01,2025-12-01,336,336,100.0,0,0,0,0,0,0,Complete,macro_inflation.csv
+Inflation,Germany,Eurostat via FRED,Monthly,1998-01-01,2025-12-01,336,336,100.0,0,0,0,0,0,0,Complete,macro_inflation.csv
+Inflation,Italy,Eurostat via FRED,Monthly,1998-01-01,2025-12-01,336,336,100.0,0,0,0,0,0,0,Complete,macro_inflation.csv
+Inflation,Netherlands,Eurostat via FRED,Monthly,1998-01-01,2025-12-01,336,336,100.0,0,0,0,0,0,0,Complete,macro_inflation.csv
+Inflation,Spain,Eurostat via FRED,Monthly,1998-01-01,2025-12-01,336,336,100.0,0,0,0,0,0,0,Complete,macro_inflation.csv
+Inflation,Sweden,Eurostat via FRED,Monthly,1998-01-01,2025-12-01,336,336,100.0,0,0,0,0,0,0,Complete,macro_inflation.csv
+Inflation,Switzerland,OFS,Monthly,1998-01-01,2025-12-01,336,336,100.0,0,0,0,0,0,0,Complete,macro_inflation.csv
+Inflation,United Kingdom,ONS,Monthly,1998-01-01,2025-12-01,336,336,100.0,0,0,0,0,0,0,Complete,macro_inflation.csv
+Industrial production,Austria,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_industrial_production.csv
+Industrial production,Belgium,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_industrial_production.csv
+Industrial production,France,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_industrial_production.csv
+Industrial production,Germany,Eurostat,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_industrial_production.csv
+Industrial production,Italy,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_industrial_production.csv
+Industrial production,Netherlands,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_industrial_production.csv
+Industrial production,Spain,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_industrial_production.csv
+Industrial production,Sweden,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_industrial_production.csv
+Industrial production,Switzerland,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_industrial_production.csv
+Industrial production,United Kingdom,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_industrial_production.csv
+Exchange rates,CHF,Federal Reserve via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_exchange_rates.csv
+Exchange rates,EUR,Federal Reserve via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_exchange_rates.csv
+Exchange rates,GBP,Federal Reserve via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_exchange_rates.csv
+Exchange rates,SEK,Federal Reserve via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_exchange_rates.csv
+Unemployment,Austria,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_unemployment.csv
+Unemployment,Belgium,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_unemployment.csv
+Unemployment,France,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_unemployment.csv
+Unemployment,Germany,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_unemployment.csv
+Unemployment,Italy,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_unemployment.csv
+Unemployment,Netherlands,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_unemployment.csv
+Unemployment,Spain,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_unemployment.csv
+Unemployment,Sweden,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_unemployment.csv
+Unemployment,Switzerland,OFS,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_unemployment.csv
+Unemployment,United Kingdom,OECD via FRED,Monthly,1999-01-01,2025-12-01,324,324,100.0,0,0,0,0,0,0,Complete,macro_unemployment.csv
+Real GDP,Austria,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_gdp.csv
+Real GDP,Belgium,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_gdp.csv
+Real GDP,France,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_gdp.csv
+Real GDP,Germany,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_gdp.csv
+Real GDP,Italy,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_gdp.csv
+Real GDP,Netherlands,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_gdp.csv
+Real GDP,Spain,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_gdp.csv
+Real GDP,Sweden,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_gdp.csv
+Real GDP,Switzerland,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_gdp.csv
+Real GDP,United Kingdom,OECD via FRED,Quarterly,1999-01-01,2025-10-01,108,108,100.0,0,0,0,0,0,0,Complete,macro_gdp.csv
+VSTOXX,Europe,STOXX,Monthly,1999-01-31,2016-02-29,206,324,63.58,0,118,0,0,0,0,Incomplete / Review required,macro_vstoxx.csv
