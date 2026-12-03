@@ -91,10 +91,15 @@ INVERTED_CURRENCIES = {"CHF", "SEK"}
 
 # VSTOXX configuration
 
-VSTOXX_URL = (
-    "https://www.stoxx.com/document/Indices/"
-    "Current/HistoricalData/h_vstoxx.txt"
+
+VSTOXX_START_DATE = "2000-01"
+
+VSTOXX_FILE = (
+    RAW_DATA_DIR / "macro_vstoxx_bloomberg.xlsx"
 )
+
+VSTOXX_SHEET = "Table Data"
+VSTOXX_SERIES_ID = "V2X Index"
 
 # Unemployment configuration
 
@@ -657,37 +662,36 @@ def collect_exchange_rates():
 # COLLECTE DU VSTOXX - STOXX
 # ==================================================
 
+
+# ==================================================
+# COLLECTE DU VSTOXX - BLOOMBERG
+# ==================================================
+
 def collect_vstoxx():
-    """Collect daily VSTOXX and compute monthly indicators."""
+    """Read daily Bloomberg VSTOXX and compute monthly indicators."""
 
-    print("Downloading VSTOXX historical data...")
+    print("Reading VSTOXX Bloomberg data...")
 
-    response = requests.get(
-        VSTOXX_URL,
-        timeout=60
+    if not VSTOXX_FILE.exists():
+        raise FileNotFoundError(
+            f"Missing Bloomberg input file: {VSTOXX_FILE}"
+        )
+
+    # Read Bloomberg Excel file
+
+    df = pd.read_excel(
+        VSTOXX_FILE,
+        sheet_name=VSTOXX_SHEET,
+        engine="openpyxl"
     )
 
-    response.raise_for_status()
+    df = df[["Date", "VSTOXX"]].copy()
 
-    # Skip the first two metadata rows
-
-    df = pd.read_csv(
-        StringIO(response.text),
-        skiprows=2
-    )
-
-    df = df[["Date", "V2TX"]].copy()
-
-    df = df.rename(columns={
-        "V2TX": "VSTOXX"
-    })
-
-    # Convert dates and index values
+    # Convert dates and values
 
     df["Date"] = pd.to_datetime(
         df["Date"],
-        format="%d.%m.%Y",
-        errors="coerce"
+        errors="raise"
     )
 
     df["VSTOXX"] = pd.to_numeric(
@@ -699,29 +703,32 @@ def collect_vstoxx():
 
     df = df[
         df["Date"].between(
-            pd.Timestamp(f"{START_DATE}-01"),
+            pd.Timestamp(f"{VSTOXX_START_DATE}-01"),
             pd.Timestamp(f"{END_DATE}-31")
         )
     ].copy()
 
     df = df.sort_values("Date").reset_index(drop=True)
 
-    # Check daily data before aggregation
+    # Daily quality checks
 
     if df.empty:
         raise ValueError("No VSTOXX observations found.")
+
+    if df["Date"].isna().any():
+        raise ValueError("Missing VSTOXX dates detected.")
 
     if df["Date"].duplicated().any():
         raise ValueError("Duplicate VSTOXX dates detected.")
 
     if df["VSTOXX"].isna().any():
-        raise ValueError("Missing daily VSTOXX values detected.")
+        raise ValueError("Missing VSTOXX values detected.")
 
     if (df["VSTOXX"] <= 0).any():
         raise ValueError("Non-positive VSTOXX values detected.")
 
-    df["Source"] = "STOXX"
-    df["Series_ID"] = "V2TX"
+    df["Source"] = "Bloomberg"
+    df["Series_ID"] = VSTOXX_SERIES_ID
 
     RAW_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -746,8 +753,8 @@ def collect_vstoxx():
         "count": "Trading_Days"
     })
 
-    monthly["Source"] = "STOXX"
-    monthly["Series_ID"] = "V2TX"
+    monthly["Source"] = "Bloomberg"
+    monthly["Series_ID"] = VSTOXX_SERIES_ID
     monthly["Frequency"] = "Monthly"
 
     # Save monthly observations
@@ -763,7 +770,6 @@ def collect_vstoxx():
     print(f"Monthly file saved to: {monthly_path}")
 
     return monthly
-
 
 # ==================================================
 # COLLECTE DES TAUX DE CHOMAGE - FRED ET OFS
@@ -1152,7 +1158,11 @@ def audit_vstoxx(df):
     """Check monthly VSTOXX coverage and quality."""
 
     expected_months = set(
-        pd.period_range(START_DATE, END_DATE, freq="M")
+    pd.period_range(
+        VSTOXX_START_DATE,
+        END_DATE,
+        freq="M"
+    )
     )
 
     observed_months = set(
@@ -1347,7 +1357,7 @@ def generate_macro_audit():
             None,
             "Date",
             ["VSTOXX_Month_End", "VSTOXX_Monthly_Mean"],
-            START_DATE
+            VSTOXX_START_DATE
         ),
     ]
 
