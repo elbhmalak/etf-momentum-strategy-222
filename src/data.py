@@ -1,7 +1,7 @@
 import warnings
-from contextlib import ExitStack
 from datetime import date, timedelta
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import pandas as pd
 import yfinance as yf
@@ -188,7 +188,7 @@ def audit_etf_data(etf_data: pd.DataFrame) -> pd.DataFrame:
 
 
 def save_etf_data(etf_data: pd.DataFrame, audit_summary: pd.DataFrame) -> None:
-    """Sauvegarde les données brutes et leur audit dans deux nouveaux CSV."""
+    """Crée le CSV des prix et publie le rapport d'audit par remplacement atomique."""
     for label, frame in (("Données financières", etf_data), ("Récapitulatif d'audit", audit_summary)):
         if frame.empty:
             raise ValueError(f"{label} : tableau vide.")
@@ -198,29 +198,37 @@ def save_etf_data(etf_data: pd.DataFrame, audit_summary: pd.DataFrame) -> None:
 
     # Le chemin dépend de l'emplacement du module et fonctionne depuis tout dossier courant.
     raw_dir = Path(__file__).resolve().parents[1] / "data" / "raw"
-    exports = {
-        raw_dir / "etf_prices_daily.csv": etf_data,
-        raw_dir / "etf_data_audit.csv": audit_summary,
-    }
+    prices_path = raw_dir / "etf_prices_daily.csv"
+    audit_path = raw_dir / "etf_data_audit.csv"
     raw_dir.mkdir(parents=True, exist_ok=True)
-    created_paths = []
+
+    # Réserver le fichier des prix avant toute écriture du rapport d'audit.
     try:
-        with ExitStack() as files:
-            # Réserver les deux noms avant d'écrire. Le mode x refuse tout écrasement.
-            outputs = []
-            for path, frame in exports.items():
-                stream = files.enter_context(path.open("x", encoding="utf-8", newline=""))
-                created_paths.append(path)
-                outputs.append((frame, stream))
-            for frame, stream in outputs:
-                frame.to_csv(stream, index=False)
-    except Exception:
-        # Retirer uniquement les fichiers créés par cette tentative si l'export échoue.
-        for path in created_paths:
-            path.unlink()
+        prices_stream = prices_path.open("x", encoding="utf-8", newline="")
+    except FileExistsError as exc:
+        raise FileExistsError(f"Le fichier des prix existe déjà : {prices_path}") from exc
+
+    temporary_audit_path = None
+    try:
+        with prices_stream:
+            etf_data.to_csv(prices_stream, index=False)
+        with NamedTemporaryFile(
+            mode="w", encoding="utf-8", newline="", dir=raw_dir,
+            prefix=".etf_data_audit-", suffix=".tmp", delete=False,
+        ) as audit_stream:
+            temporary_audit_path = Path(audit_stream.name)
+            audit_summary.to_csv(audit_stream, index=False)
+
+        # Le fichier temporaire est fermé et se trouve dans le même dossier.
+        temporary_audit_path.replace(audit_path)
+    except BaseException:
+        # En cas d'échec, retirer les fichiers créés par cette tentative.
+        if temporary_audit_path is not None:
+            temporary_audit_path.unlink(missing_ok=True)
+        prices_path.unlink(missing_ok=True)
         raise
 
-    for path in exports:
+    for path in (prices_path, audit_path):
         print("Fichier sauvegardé :", path)
 
 
