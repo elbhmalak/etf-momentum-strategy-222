@@ -10,16 +10,22 @@ import yfinance as yf
 # La devise locale désigne celle du marché sous-jacent. Tous les ETF sont cotés en USD.
 ETF_QUOTE_CURRENCY = "USD"
 INVESTMENT_UNIVERSE = {
-    "EWQ": {"country": "France", "local_currency": "EUR"},
-    "EWG": {"country": "Germany", "local_currency": "EUR"},
-    "EWN": {"country": "Netherlands", "local_currency": "EUR"},
-    "EWP": {"country": "Spain", "local_currency": "EUR"},
-    "EWI": {"country": "Italy", "local_currency": "EUR"},
-    "EWK": {"country": "Belgium", "local_currency": "EUR"},
-    "EWO": {"country": "Austria", "local_currency": "EUR"},
-    "EWU": {"country": "United Kingdom", "local_currency": "GBP"},
-    "EWL": {"country": "Switzerland", "local_currency": "CHF"},
-    "EWD": {"country": "Sweden", "local_currency": "SEK"},
+    "EWQ": {"country": "France", "country_code": "FR", "local_currency": "EUR"},
+    "EWG": {"country": "Germany", "country_code": "DE", "local_currency": "EUR"},
+    "EWN": {"country": "Netherlands", "country_code": "NL", "local_currency": "EUR"},
+    "EWP": {"country": "Spain", "country_code": "ES", "local_currency": "EUR"},
+    "EWI": {"country": "Italy", "country_code": "IT", "local_currency": "EUR"},
+    "EWK": {"country": "Belgium", "country_code": "BE", "local_currency": "EUR"},
+    "EWO": {"country": "Austria", "country_code": "AT", "local_currency": "EUR"},
+    "EWU": {"country": "United Kingdom", "country_code": "GB", "local_currency": "GBP"},
+    "EWL": {"country": "Switzerland", "country_code": "CH", "local_currency": "CHF"},
+    "EWD": {"country": "Sweden", "country_code": "SE", "local_currency": "SEK"},
+}
+
+# Correspondance entre les tickers et les codes pays pour les visualisations.
+ETF_COUNTRY_LABELS = {
+    ticker: metadata["country_code"]
+    for ticker, metadata in INVESTMENT_UNIVERSE.items()
 }
 
 # La dernière date fait partie de la période de collecte.
