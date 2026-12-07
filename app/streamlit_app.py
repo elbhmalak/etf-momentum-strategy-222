@@ -264,6 +264,7 @@ from portfolio_allocation import render_portfolio_allocation
 from overview import render_overview
 from strategy_comparison import render_strategy_comparison
 from momentum_parameters import render_momentum_parameters
+from risk_costs import render_risk_costs
 
 
 st.sidebar.markdown("## ✦ Navigation")
@@ -275,6 +276,7 @@ page = st.sidebar.radio(
         "Portfolio Allocation",
         "Strategy Comparison",
         "Momentum & Parameters",
+        "Risk & Transaction Costs",
     ],
     label_visibility="collapsed",
 )
@@ -427,3 +429,7 @@ elif page == "Strategy Comparison":
 elif page == "Momentum & Parameters":
 
     render_momentum_parameters(settings)
+
+elif page == "Risk & Transaction Costs":
+
+    render_risk_costs(settings)
