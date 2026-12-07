@@ -172,10 +172,111 @@ hr {
     border-color: #302447;
 }
 
+/* ============================================================
+   AMÉLIORATION DU CONTRASTE ET DE LA LISIBILITÉ
+   ============================================================ */
+
+[data-testid="stHeader"] {
+    background: #0B0718;
+}
+
+/* Textes du menu latéral */
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: #E8E2F2 !important;
+    font-size: 14px;
+}
+
+/* Menus déroulants */
+[data-baseweb="select"] > div {
+    background-color: #251B38 !important;
+    border-color: #49365F !important;
+    border-radius: 9px;
+    color: #F8FAFC !important;
+}
+
+/* Textes secondaires */
+.subtitle {
+    color: #C4BDD3 !important;
+    line-height: 1.6;
+}
+
+.kpi-label {
+    color: #D1C9E0 !important;
+    font-size: 13px;
+}
+
+.kpi-caption {
+    color: #D8B4FE !important;
+    font-size: 11px;
+}
+
+.section-label {
+    color: #D8B4FE !important;
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+/* Cartes KPI */
+.kpi-card {
+    border: 1px solid #49365F;
+    transition: transform 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    border-color: #C084FC;
+}
+
+/* Séparateurs */
+hr {
+    border-color: #49365F !important;
+}
+
+/* Boutons */
+.stButton > button,
+.stDownloadButton > button {
+    background: #251B38;
+    color: #F8FAFC;
+    border: 1px solid #8B5CF6;
+    border-radius: 9px;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background: #43265F;
+    border-color: #EC4899;
+    color: #FFFFFF;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
+# ============================================================
+# NAVIGATION DU DASHBOARD
+# ============================================================
 
+from portfolio_allocation import render_portfolio_allocation
+
+st.sidebar.markdown("## ✦ Navigation")
+
+page = st.sidebar.radio(
+    "Sélectionner une page",
+    [
+        "Overview",
+        "Portfolio Allocation",
+    ],
+    label_visibility="collapsed",
+)
+
+st.sidebar.markdown("---")
+
+if page == "Portfolio Allocation":
+
+    render_portfolio_allocation()
+
+    st.stop()
 # ============================================================
 # DONNÉES FICTIVES — NE PAS UTILISER POUR L'ANALYSE FINANCIÈRE
 # ============================================================
