@@ -1,7 +1,4 @@
 import streamlit as st
-import pandas as pd
-import numpy as np
-import plotly.graph_objects as go
 
 
 # ============================================================
@@ -11,7 +8,8 @@ import plotly.graph_objects as go
 st.set_page_config(
     page_title="ETF Momentum | Portfolio Analytics",
     page_icon="✦",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded",
 )
 
 # ============================================================
@@ -172,122 +170,235 @@ hr {
     border-color: #302447;
 }
 
+/* ============================================================
+   AMÉLIORATION DU CONTRASTE ET DE LA LISIBILITÉ
+   ============================================================ */
+
+[data-testid="stHeader"] {
+    background: #0B0718;
+}
+
+/* Textes du menu latéral */
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label {
+    color: #E8E2F2 !important;
+    font-size: 14px;
+}
+
+/* Menus déroulants */
+[data-baseweb="select"] > div {
+    background-color: #251B38 !important;
+    border-color: #49365F !important;
+    border-radius: 9px;
+    color: #F8FAFC !important;
+}
+
+/* Textes secondaires */
+.subtitle {
+    color: #C4BDD3 !important;
+    line-height: 1.6;
+}
+
+.kpi-label {
+    color: #D1C9E0 !important;
+    font-size: 13px;
+}
+
+.kpi-caption {
+    color: #D8B4FE !important;
+    font-size: 11px;
+}
+
+.section-label {
+    color: #D8B4FE !important;
+    margin-top: 20px;
+    margin-bottom: 12px;
+}
+
+/* Cartes KPI */
+.kpi-card {
+    border: 1px solid #49365F;
+    transition: transform 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-3px);
+    border-color: #C084FC;
+}
+
+/* Séparateurs */
+hr {
+    border-color: #49365F !important;
+}
+
+/* Boutons */
+.stButton > button,
+.stDownloadButton > button {
+    background: #251B38;
+    color: #F8FAFC;
+    border: 1px solid #8B5CF6;
+    border-radius: 9px;
+}
+
+.stButton > button:hover,
+.stDownloadButton > button:hover {
+    background: #43265F;
+    border-color: #EC4899;
+    color: #FFFFFF;
+}
+
+/* BARRE LATÉRALE FIXE */
+
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"] {
+    display: none !important;
+}
+
+/* Largeur de la barre latérale */
+
+[data-testid="stSidebar"] {
+    min-width: 310px !important;
+    max-width: 310px !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    width: 310px !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
 
 # ============================================================
-# DONNÉES FICTIVES — NE PAS UTILISER POUR L'ANALYSE FINANCIÈRE
+# NAVIGATION ET PARAMÈTRES COMMUNS
 # ============================================================
 
-def generate_demo_data(
-    start_date,
-    end_date,
-    initial_capital,
-    lambda_value
-):
-    """
-    DONNÉES 100 % FICTIVES.
+from datetime import date
 
-    Générées uniquement pour tester l'interface.
-
-    À remplacer par les résultats du véritable backtesting.
-    """
-
-    dates = pd.bdate_range(start_date, end_date)
-    rng = np.random.default_rng(42)
-
-    returns = pd.DataFrame(index=dates)
-
-    returns["Equal Weight"] = rng.normal(
-        0.00025, 0.008, len(dates)
-    )
-
-    returns["Momentum classique"] = rng.normal(
-        0.00032, 0.009, len(dates)
-    )
-
-    returns["Momentum dynamique"] = rng.normal(
-        0.00030 + lambda_value * 0.00002,
-        0.009 + lambda_value * 0.0005,
-        len(dates)
-    )
-
-    returns["MSCI Europe"] = rng.normal(
-        0.00028, 0.0085, len(dates)
-    )
-
-    portfolio_values = initial_capital * (1 + returns).cumprod()
-
-    return returns, portfolio_values
+from portfolio_allocation import render_portfolio_allocation
+from overview import render_overview
+from strategy_comparison import render_strategy_comparison
+from momentum_parameters import render_momentum_parameters
+from risk_costs import render_risk_costs
+from ml_research import render_ml_research
 
 
-# ============================================================
-# MÉTRIQUES FICTIVES
-# ============================================================
+st.sidebar.markdown("## ✦ Navigation")
 
-def calculate_metrics(values, returns):
+page = st.sidebar.radio(
+    "Sélectionner une page",
+    [
+        "Overview",
+        "Portfolio Allocation",
+        "Strategy Comparison",
+        "Momentum & Parameters",
+        "Risk & Transaction Costs",
+        "Machine Learning Research",
+    ],
+    label_visibility="collapsed",
+)
 
-    years = len(values) / 252
-
-    annual_return = (
-        (values.iloc[-1] / values.iloc[0]) ** (1 / years) - 1
-        if years > 0 else np.nan
-    )
-
-    volatility = returns.std() * np.sqrt(252)
-
-    sharpe = (
-        returns.mean() / returns.std() * np.sqrt(252)
-        if returns.std() != 0 else np.nan
-    )
-
-    drawdown = values / values.cummax() - 1
-
-    max_drawdown = drawdown.min()
-
-    return annual_return, volatility, sharpe, max_drawdown
-
-
-# ============================================================
-# SIDEBAR
-# ============================================================
+st.sidebar.markdown("---")
 
 st.sidebar.markdown("## ✦ Configuration")
 
-st.sidebar.caption("Paramètres de démonstration")
+st.sidebar.caption("Paramètres de simulation historique")
+
+
+def reset_parameters():
+
+    keys = [
+        "capital",
+        "start",
+        "end",
+        "momentum_window",
+        "momentum_lambda",
+        "momentum_top_n",
+        "frequency",
+        "transaction_fees",
+        "sensitivity_results",
+        "sensitivity_signature",
+    ]
+
+    for key in keys:
+        st.session_state.pop(key, None)
+
+
+st.sidebar.button(
+    "Réinitialiser les paramètres",
+    on_click=reset_parameters,
+    width="stretch",
+)
 
 initial_capital = st.sidebar.number_input(
-    "Capital initial (€)",
+    "Capital initial (USD)",
     min_value=1000,
     max_value=10000000,
     value=100000,
-    step=10000
+    step=10000,
+    key="capital",
 )
 
 start_date = st.sidebar.date_input(
     "Date de début",
-    value=pd.Timestamp("2018-01-01")
+    value=date(2004, 1, 1),
+    min_value=date(2004, 1, 1),
+    max_value=date(2025, 12, 31),
+    key="start",
 )
 
 end_date = st.sidebar.date_input(
     "Date de fin",
-    value=pd.Timestamp("2025-12-31")
+    value=date(2025, 12, 31),
+    min_value=date(2004, 1, 1),
+    max_value=date(2025, 12, 31),
+    key="end",
 )
 
 st.sidebar.markdown("---")
+
+lookback = st.sidebar.selectbox(
+    "Fenêtre Momentum (mois)",
+    [1, 3, 6, 12],
+    index=3,
+    key="momentum_window",
+)
 
 lambda_value = st.sidebar.slider(
     "Sensibilité Momentum — λ",
     min_value=0.0,
     max_value=2.0,
     value=0.5,
-    step=0.1
+    step=0.05,
+    key="momentum_lambda",
 )
 
-rebalancing = st.sidebar.selectbox(
+top_n = st.sidebar.slider(
+    "Nombre d'ETF — Momentum classique",
+    min_value=1,
+    max_value=10,
+    value=5,
+    key="momentum_top_n",
+)
+
+frequency = st.sidebar.selectbox(
     "Rebalancement",
-    ["Mensuel", "Trimestriel", "Semestriel"]
+    ["Mensuel", "Trimestriel", "Semestriel"],
+    key="frequency",
+)
+
+fees_bps = st.sidebar.slider(
+    "Frais de transaction (bps)",
+    min_value=0,
+    max_value=50,
+    value=10,
+    step=1,
+    key="transaction_fees",
+    help=(
+        "Coût proportionnel au montant acheté ou vendu. "
+        "10 bps correspondent à 0,10 %."
+    ),
 )
 
 st.sidebar.markdown("---")
@@ -296,267 +407,121 @@ st.sidebar.markdown(
     """
     <div style="
         background:#25152F;
-        border:1px solid #EC4899;
+        border:1px solid #8B5CF6;
         border-radius:10px;
-        padding:13px;
-        color:#FBCFE8;
+        padding:15px;
+        color:#E8E2F2;
         font-size:12px;
+        line-height:1.6;
     ">
-    ✦ MODE DÉMONSTRATION<br><br>
-    Les résultats affichés sont entièrement fictifs.
+        ✦ HISTORICAL SIMULATION<br><br>
+        10 European ETFs<br>
+        USD · Long-only<br>
+        MSCI Europe Net Total Return
     </div>
     """,
-    unsafe_allow_html=True
+    unsafe_allow_html=True,
 )
 
 
 # ============================================================
-# VÉRIFICATION DES DATES
+# VALIDATION DES PARAMÈTRES
 # ============================================================
 
-if start_date >= end_date:
-    st.error("La date de début doit être antérieure à la date de fin.")
+if page != "Machine Learning Research" and start_date >= end_date:
+
+    st.error(
+        "La date de début doit être antérieure "
+        "à la date de fin."
+    )
+
     st.stop()
 
 
 # ============================================================
-# GÉNÉRATION DES DONNÉES
+# CONFIGURATION COMMUNE
 # ============================================================
 
-returns, portfolio_values = generate_demo_data(
-    start_date,
-    end_date,
-    initial_capital,
-    lambda_value
-)
-
-
-# ============================================================
-# HEADER
-# ============================================================
-
-st.markdown(
-    '<div class="header-label">PORTFOLIO ANALYTICS PLATFORM</div>',
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    '<div class="main-title">ETF Momentum Strategy</div>',
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    '<div class="subtitle">'
-    'Performance monitoring · Strategy comparison · Portfolio analytics'
-    '</div>',
-    unsafe_allow_html=True
-)
-
-st.markdown(
-    """
-    <div class="demo-banner">
-    ✦ &nbsp; DEMO ENVIRONMENT &nbsp; | &nbsp;
-    100 % DONNÉES FICTIVES — RÉSULTATS NON EXPLOITABLES
-    </div>
-    """,
-    unsafe_allow_html=True
-)
+settings = {
+    "initial_capital": initial_capital,
+    "start_date": start_date,
+    "end_date": end_date,
+    "lookback": lookback,
+    "lambda_value": lambda_value,
+    "top_n": top_n,
+    "frequency": frequency,
+    "fees_bps": fees_bps,
+}
 
 
 # ============================================================
-# KPI
+# GLOSSAIRE FINANCIER
 # ============================================================
 
-st.markdown(
-    '<div class="section-label">01 — Performance overview</div>',
-    unsafe_allow_html=True
-)
+with st.sidebar.expander("ⓘ Glossaire financier"):
 
-st.subheader("Vue d'ensemble")
+    st.markdown("""
+    **Rendement annualisé**  
+    Taux de croissance annuel composé du portefeuille.
 
-selected_strategy = "Momentum dynamique"
+    **Volatilité annualisée**  
+    Mesure de la dispersion des rendements.
 
-annual_return, volatility, sharpe, max_drawdown = calculate_metrics(
-    portfolio_values[selected_strategy],
-    returns[selected_strategy]
-)
+    **Sharpe ratio**  
+    Rendement excédentaire rapporté à la volatilité.
 
-final_value = portfolio_values[selected_strategy].iloc[-1]
+    **Maximum drawdown**  
+    Perte maximale depuis un précédent sommet.
 
-kpis = [
-    ("Portfolio value", f"{final_value:,.0f} €"),
-    ("Annualized return", f"{annual_return:.2%}"),
-    ("Annualized volatility", f"{volatility:.2%}"),
-    ("Sharpe ratio", f"{sharpe:.2f}"),
-    ("Maximum drawdown", f"{max_drawdown:.2%}")
-]
+    **Tracking error**  
+    Volatilité des écarts de rendement au benchmark.
 
-cols = st.columns(5)
+    **Information ratio**  
+    Rendement actif rapporté au risque actif.
 
-for col, (label, value) in zip(cols, kpis):
+    **Turnover**  
+    Mesure de la rotation du portefeuille.
 
-    with col:
+    **Nombre effectif d'ETF**  
+    Indicateur de diversification tenant compte
+    des pondérations.
 
-        st.markdown(
-            f"""
-            <div class="kpi-card">
-                <div class="kpi-label">{label}</div>
-                <div class="kpi-value">{value}</div>
-                <div class="kpi-caption">DEMO DATA ONLY</div>
-            </div>
-            """,
-            unsafe_allow_html=True
-        )
+    **Lambda (λ)**  
+    Intensité de l'exposition au signal Momentum.
 
+    **Basis points (bps)**  
+    1 bps = 0,01 %.  
+    10 bps = 0,10 %.
+
+    **Rank IC**  
+    Corrélation de rang entre les prédictions
+    et les rendements futurs observés.
+    """)
 
 # ============================================================
-# GRAPHIQUE PLOTLY
+# AFFICHAGE DES PAGES
 # ============================================================
 
-st.markdown("<br>", unsafe_allow_html=True)
+if page == "Overview":
 
-st.markdown(
-    '<div class="section-label">02 — Strategy performance</div>',
-    unsafe_allow_html=True
-)
+    render_overview(settings)
 
-st.subheader("Performance comparative")
+elif page == "Portfolio Allocation":
 
-st.caption(
-    "Évolution d'un investissement initial normalisé à 100. "
-    "Toutes les séries sont fictives."
-)
+    render_portfolio_allocation(settings)
 
-normalized_values = (
-    portfolio_values / portfolio_values.iloc[0] * 100
-)
+elif page == "Strategy Comparison":
 
-fig = go.Figure()
+    render_strategy_comparison(settings)
 
-for strategy in normalized_values.columns:
+elif page == "Momentum & Parameters":
 
-    fig.add_trace(
-        go.Scatter(
-            x=normalized_values.index,
-            y=normalized_values[strategy],
-            name=strategy,
-            mode="lines",
-            line=dict(
-                color=STRATEGY_COLORS[strategy],
-                width=2.5
-            ),
-            hovertemplate=(
-                "<b>%{fullData.name}</b><br>"
-                "Date : %{x|%d/%m/%Y}<br>"
-                "Indice : %{y:.2f}<extra></extra>"
-            )
-        )
-    )
+    render_momentum_parameters(settings)
 
-fig.update_layout(
-    template="plotly_dark",
-    height=470,
-    paper_bgcolor="rgba(0,0,0,0)",
-    plot_bgcolor="rgba(0,0,0,0)",
-    font=dict(
-        family="Arial",
-        color="#A1A1AA",
-        size=12
-    ),
-    margin=dict(l=15, r=15, t=25, b=15),
-    hovermode="x unified",
-    legend=dict(
-        orientation="h",
-        yanchor="bottom",
-        y=1.02,
-        xanchor="right",
-        x=1
-    ),
-    xaxis=dict(
-        showgrid=False,
-        zeroline=False
-    ),
-    yaxis=dict(
-        title="Base 100",
-        gridcolor="#302447",
-        zeroline=False
-    )
-)
+elif page == "Risk & Transaction Costs":
 
-st.plotly_chart(
-    fig,
-    use_container_width=True
-)
+    render_risk_costs(settings)
 
+elif page == "Machine Learning Research":
 
-# ============================================================
-# TABLEAU COMPARATIF
-# ============================================================
-
-st.markdown("<br>", unsafe_allow_html=True)
-
-st.markdown(
-    '<div class="section-label">03 — Strategy breakdown</div>',
-    unsafe_allow_html=True
-)
-
-st.subheader("Comparaison des stratégies")
-
-comparison = []
-
-for strategy in portfolio_values.columns:
-
-    ann_ret, vol, strategy_sharpe, mdd = calculate_metrics(
-        portfolio_values[strategy],
-        returns[strategy]
-    )
-
-    comparison.append({
-        "Strategy": strategy,
-        "Annualized return": ann_ret,
-        "Volatility": vol,
-        "Sharpe ratio": strategy_sharpe,
-        "Maximum drawdown": mdd,
-        "Final value (€)": portfolio_values[strategy].iloc[-1]
-    })
-
-comparison_df = pd.DataFrame(comparison)
-
-st.dataframe(
-    comparison_df.style.format({
-        "Annualized return": "{:.2%}",
-        "Volatility": "{:.2%}",
-        "Sharpe ratio": "{:.2f}",
-        "Maximum drawdown": "{:.2%}",
-        "Final value (€)": "{:,.0f} €"
-    }),
-    use_container_width=True,
-    hide_index=True
-)
-
-
-# ============================================================
-# RAPPEL SUR LES DONNÉES
-# ============================================================
-
-st.markdown("<br>", unsafe_allow_html=True)
-
-with st.expander("ⓘ Informations sur les données de démonstration"):
-
-    st.error(
-        """
-        ATTENTION — DONNÉES FICTIVES
-
-        Les rendements, valeurs de portefeuille, métriques
-        et performances du benchmark sont générés artificiellement.
-
-        Ils ne proviennent ni des données historiques du projet,
-        ni du véritable moteur de backtesting.
-
-        Cette version sert exclusivement à développer l'interface.
-        """
-    )
-
-    st.write("Capital initial :", f"{initial_capital:,.0f} €")
-    st.write("Lambda :", lambda_value)
-    st.write("Rebalancement sélectionné :", rebalancing)
+    render_ml_research()
