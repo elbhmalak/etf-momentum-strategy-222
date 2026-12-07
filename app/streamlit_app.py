@@ -11,7 +11,8 @@ import plotly.graph_objects as go
 st.set_page_config(
     page_title="ETF Momentum | Portfolio Analytics",
     page_icon="✦",
-    layout="wide"
+    layout="wide",
+    initial_sidebar_state="expanded",
 )
 
 # ============================================================
@@ -250,6 +251,24 @@ hr {
     color: #FFFFFF;
 }
 
+/* BARRE LATÉRALE FIXE */
+
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stSidebarCollapsedControl"],
+[data-testid="collapsedControl"] {
+    display: none !important;
+}
+
+/* Largeur de la barre latérale */
+
+[data-testid="stSidebar"] {
+    min-width: 310px !important;
+    max-width: 310px !important;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    width: 310px !important;
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -265,6 +284,7 @@ from overview import render_overview
 from strategy_comparison import render_strategy_comparison
 from momentum_parameters import render_momentum_parameters
 from risk_costs import render_risk_costs
+from ml_research import render_ml_research
 
 
 st.sidebar.markdown("## ✦ Navigation")
@@ -277,6 +297,7 @@ page = st.sidebar.radio(
         "Strategy Comparison",
         "Momentum & Parameters",
         "Risk & Transaction Costs",
+        "Machine Learning Research",
     ],
     label_visibility="collapsed",
 )
@@ -433,3 +454,7 @@ elif page == "Momentum & Parameters":
 elif page == "Risk & Transaction Costs":
 
     render_risk_costs(settings)
+
+elif page == "Machine Learning Research":
+
+    render_ml_research()
