@@ -455,6 +455,50 @@ settings = {
 
 
 # ============================================================
+# GLOSSAIRE FINANCIER
+# ============================================================
+
+with st.sidebar.expander("ⓘ Glossaire financier"):
+
+    st.markdown("""
+    **Rendement annualisé**  
+    Taux de croissance annuel composé du portefeuille.
+
+    **Volatilité annualisée**  
+    Mesure de la dispersion des rendements.
+
+    **Sharpe ratio**  
+    Rendement excédentaire rapporté à la volatilité.
+
+    **Maximum drawdown**  
+    Perte maximale depuis un précédent sommet.
+
+    **Tracking error**  
+    Volatilité des écarts de rendement au benchmark.
+
+    **Information ratio**  
+    Rendement actif rapporté au risque actif.
+
+    **Turnover**  
+    Mesure de la rotation du portefeuille.
+
+    **Nombre effectif d'ETF**  
+    Indicateur de diversification tenant compte
+    des pondérations.
+
+    **Lambda (λ)**  
+    Intensité de l'exposition au signal Momentum.
+
+    **Basis points (bps)**  
+    1 bps = 0,01 %.  
+    10 bps = 0,10 %.
+
+    **Rank IC**  
+    Corrélation de rang entre les prédictions
+    et les rendements futurs observés.
+    """)
+
+# ============================================================
 # AFFICHAGE DES PAGES
 # ============================================================
 
