@@ -9,7 +9,7 @@ import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
-from simulation import load_etf_data, calculate_allocations
+from simulation import load_etf_data, calculate_simulation
 from dashboard_utils import style_chart
 from src.data import INVESTMENT_UNIVERSE, ETF_COUNTRY_LABELS
 
@@ -33,6 +33,20 @@ COUNTRY_COLORS = [
 TICKERS = sorted(INVESTMENT_UNIVERSE)
 
 COLOR_MAP = dict(zip(TICKERS, COUNTRY_COLORS))
+
+# Libellés descriptifs des fonds du portefeuille.
+ETF_NAMES = {
+    "EWD": "iShares MSCI Sweden ETF",
+    "EWG": "iShares MSCI Germany ETF",
+    "EWI": "iShares MSCI Italy ETF",
+    "EWK": "iShares MSCI Belgium ETF",
+    "EWL": "iShares MSCI Switzerland ETF",
+    "EWN": "iShares MSCI Netherlands ETF",
+    "EWO": "iShares MSCI Austria ETF",
+    "EWP": "iShares MSCI Spain ETF",
+    "EWQ": "iShares MSCI France ETF",
+    "EWU": "iShares MSCI United Kingdom ETF",
+}
 
 
 # ============================================================
@@ -86,71 +100,75 @@ def render_portfolio_allocation(settings):
     # CALCUL DES POIDS
     # --------------------------------------------------------
 
+    mode = st.radio(
+        "Type de pondération",
+        ["Poids réels simulés", "Poids cibles appliqués"],
+        horizontal=True,
+        key="allocation_weight_mode",
+    )
+
     try:
-
         data = load_etf_data()
-
-        weights = calculate_allocations(
-            data,
-            strategy,
-            lookback,
-            lambda_value,
-            top_n,
-            frequency,
-        )
-
+        with st.spinner("Calcul des allocations historiques..."):
+            results, actual = calculate_simulation(
+                data,
+                strategy,
+                lookback,
+                lambda_value if strategy == "Momentum dynamique" else 0,
+                top_n if strategy == "Momentum classique" else 10,
+                frequency,
+                settings["start_date"],
+                settings["end_date"],
+                settings["initial_capital"],
+                settings["fees_bps"],
+            )
     except (OSError, ValueError, KeyError) as error:
-
         st.error(f"Impossible de calculer les allocations : {error}")
         return
-    # Limiter l'historique à la période sélectionnée,
-    # en conservant le dernier signal antérieur au début.
-    start = pd.Timestamp(settings["start_date"])
-    end = pd.Timestamp(settings["end_date"])
 
-    previous_signal = weights.loc[
-        weights["Date"] < start
-    ].tail(1)
+    # À la clôture des séances d'exécution, les poids détenus
+    # correspondent aux cibles appliquées par le moteur.
+    # Conserver cette dernière cible jusqu'à la prochaine exécution.
+    actual = actual.loc[:, TICKERS].sort_index()
+    executed_dates = results.index[results["Rebalanced"]]
+    targets = actual.loc[executed_dates].reindex(actual.index).ffill()
+    displayed = actual if mode == "Poids réels simulés" else targets
 
-    period_weights = weights.loc[
-        weights["Date"].between(start, end)
-    ]
-
-    weights = pd.concat(
-        [previous_signal, period_weights],
-        ignore_index=True,
+    selected_day = st.date_input(
+        "Date de consultation",
+        value=actual.index[-1].date(),
+        min_value=actual.index[0].date(),
+        max_value=actual.index[-1].date(),
+        key="allocation_day_" + str(actual.index[0].date()) + "_" + str(actual.index[-1].date()),
+        help="Si la date n'est pas une séance disponible, le dernier jour de cotation précédent est utilisé.",
     )
-    if weights.empty:
-
-        st.warning("Aucune allocation disponible.")
+    selected_date = actual.index.asof(pd.Timestamp(selected_day))
+    if pd.isna(selected_date):
+        st.warning("Aucune séance disponible à cette date.")
         return
 
-    # Sélection d'une date réelle de rebalancement.
-    selected_date = st.sidebar.selectbox(
-        "Date d'allocation",
-        weights["Date"].tolist(),
-        index=len(weights) - 1,
-        format_func=lambda date: date.strftime("%d/%m/%Y"),
-    )
-
-    current_weights = (
-        weights.set_index("Date")
-        .loc[selected_date, TICKERS]
-        .astype(float)
+    current_weights = displayed.loc[selected_date]
+    current_actual = actual.loc[selected_date]
+    current_target = targets.loc[selected_date]
+    portfolio_value = results.loc[selected_date, "Portfolio_Value"]
+    last_execution = executed_dates.asof(selected_date)
+    st.caption(
+        f"Séance : {selected_date:%d/%m/%Y} | Dernière exécution : "
+        f"{last_execution:%d/%m/%Y} | Valeur du portefeuille : {portfolio_value:,.2f} USD"
     )
 
     allocation = pd.DataFrame({
         "Ticker": TICKERS,
-        "Pays": [
-            INVESTMENT_UNIVERSE[ticker]["country"]
-            for ticker in TICKERS
-        ],
-        "Code pays": [
-            ETF_COUNTRY_LABELS[ticker]
-            for ticker in TICKERS
-        ],
+        "Pays": [INVESTMENT_UNIVERSE[t]["country"] for t in TICKERS],
+        "ETF": [ETF_NAMES[t] for t in TICKERS],
+        "Code pays": [ETF_COUNTRY_LABELS[t] for t in TICKERS],
         "Pondération": current_weights.values,
+        "Poids cible": current_target.values,
+        "Poids réel": current_actual.values,
+        "Écart (pts)": (current_actual - current_target).values * 100,
+        "Montant détenu (USD)": current_actual.values * portfolio_value,
     })
+    weights = displayed.rename_axis("Date").reset_index()
 
     allocation = allocation.sort_values(
         "Pondération",
@@ -299,7 +317,7 @@ def render_portfolio_allocation(settings):
                 line=dict(
                     color=COLOR_MAP[ticker],
                     width=0.5,
-                    shape="hv",
+                    shape="hv" if mode == "Poids cibles appliqués" else "linear",
                 ),
                 hovertemplate=(
                     "%{fullData.name} : %{y:.2f}%"
@@ -324,9 +342,8 @@ def render_portfolio_allocation(settings):
     )
 
     st.caption(
-        "Les graphiques représentent les poids cibles aux dates "
-        "de rebalancement, et non les poids réels après variation "
-        "des prix entre deux rebalancements."
+        "Les cibles restent constantes entre les exécutions. "
+        "Les poids réels simulés évoluent avec les prix entre deux rebalancements."
     )
 
     # --------------------------------------------------------
@@ -340,29 +357,36 @@ def render_portfolio_allocation(settings):
 
     st.subheader("Détail des allocations par ETF")
 
-    table = allocation[
-        ["Ticker", "Pays", "Code pays", "Pondération"]
-    ]
-
+    table = allocation[[
+        "Ticker", "ETF", "Pays", "Poids cible", "Poids réel",
+        "Écart (pts)", "Montant détenu (USD)",
+    ]]
     st.dataframe(
-        table.style
-        .format({"Pondération": "{:.2%}"})
-        .bar(
-            subset=["Pondération"],
-            color="#8B5CF6",
-            vmin=0,
-            vmax=1,
-        ),
-        width="stretch",
-        hide_index=True,
+        table.style.format({
+            "Poids cible": "{:.2%}", "Poids réel": "{:.2%}",
+            "Écart (pts)": "{:+.2f}", "Montant détenu (USD)": "{:,.2f} $",
+        }).bar(subset=["Poids réel"], color="#8B5CF6", vmin=0, vmax=1),
+        width="stretch", hide_index=True,
     )
+    st.caption("Les montants détenus correspondent toujours aux poids réels simulés, après frais.")
 
-    # Export des allocations.
+    # Export quotidien : une observation par ETF et par séance.
+    export = pd.concat({
+        "Target_Weight": targets.stack(),
+        "Actual_Weight": actual.stack(),
+        "Holding_USD": actual.mul(results["Portfolio_Value"], axis=0).stack(),
+        "Deviation_pp": (actual - targets).stack() * 100,
+    }, axis=1).rename_axis(["Date", "Ticker"]).reset_index()
+    export["ETF"] = export["Ticker"].map(ETF_NAMES)
+    export["Country"] = export["Ticker"].map({t: INVESTMENT_UNIVERSE[t]["country"] for t in TICKERS})
+    export["Strategy"] = strategy
+    for key, value in settings.items():
+        export[key] = value
     st.download_button(
-        label="Télécharger les allocations historiques",
-        data=weights.to_csv(index=False).encode("utf-8"),
-        file_name="portfolio_allocations.csv",
-        mime="text/csv",
+        "Télécharger les allocations quotidiennes (CSV)",
+        data=export.to_csv(index=False).encode("utf-8-sig"),
+        file_name="portfolio_allocations_daily.csv",
+        mime="text/csv", width="stretch",
     )
 
     # --------------------------------------------------------
@@ -387,6 +411,8 @@ def render_portfolio_allocation(settings):
         )
 
         st.write(
-            "Les performances et les coûts de transaction "
-            "seront calculés séparément par le backtesting."
+            "Les poids cibles affichés sont ceux effectivement appliqués "
+            "à la dernière exécution, et non un signal futur. "
+            "Les poids réels sont des positions historiques simulées, "
+            "pas des positions détenues sur un compte réel."
         )
