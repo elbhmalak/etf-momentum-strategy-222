@@ -306,7 +306,7 @@ def render_momentum_parameters(settings):
     if st.button(
         "✦ Run sensitivity analysis",
         type="primary",
-        use_container_width=True,
+        width="stretch",
     ):
 
         # Invalider les anciens résultats avant le calcul.
@@ -451,7 +451,7 @@ def render_momentum_parameters(settings):
 
     st.plotly_chart(
         style_chart(fig, height=440),
-        use_container_width=True,
+        width="stretch",
         theme=None,
     )
 
@@ -546,7 +546,7 @@ def render_momentum_parameters(settings):
 
     st.plotly_chart(
         style_chart(fig, height=380),
-        use_container_width=True,
+        width="stretch",
         theme=None,
     )
 
@@ -596,7 +596,7 @@ def render_momentum_parameters(settings):
 
         st.plotly_chart(
             style_chart(fig, height=360),
-            use_container_width=True,
+            width="stretch",
             theme=None,
         )
 
@@ -631,7 +631,7 @@ def render_momentum_parameters(settings):
 
         st.plotly_chart(
             style_chart(fig, height=360),
-            use_container_width=True,
+            width="stretch",
             theme=None,
         )
 
@@ -716,7 +716,7 @@ def render_momentum_parameters(settings):
 
     st.plotly_chart(
         style_chart(fig, height=400),
-        use_container_width=True,
+        width="stretch",
         theme=None,
     )
 
@@ -766,7 +766,7 @@ def render_momentum_parameters(settings):
             "Total transaction costs": "${:,.2f}",
             "Effective ETFs": "{:.2f}",
         }, na_rep="—"),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 

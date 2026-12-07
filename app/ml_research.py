@@ -57,13 +57,13 @@ FEATURES = pd.DataFrame([
 
 
 def chart(fig, height=420):
-    st.plotly_chart(style_chart(fig, height=height), use_container_width=True, theme=None)
+    st.plotly_chart(style_chart(fig, height=height), width="stretch", theme=None)
 
 
 def table(df):
     formats = {c: ('{:.1%}' if c == 'Mois positifs' else '{:.4f}')
                for c in df.select_dtypes(include='number').columns}
-    st.dataframe(df.style.format(formats, na_rep='—'), hide_index=True, use_container_width=True)
+    st.dataframe(df.style.format(formats, na_rep='—'), hide_index=True, width="stretch")
 
 
 def section(number, label, title):

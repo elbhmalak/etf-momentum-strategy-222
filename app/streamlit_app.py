@@ -307,26 +307,28 @@ st.sidebar.caption("Paramètres de simulation historique")
 
 
 def reset_parameters():
-    """Rétablir les paramètres initiaux sans changer la page active."""
-    defaults = {
-        "capital": 100000,
-        "start": date(2004, 1, 1),
-        "end": date(2025, 12, 31),
-        "momentum_window": 12,
-        "momentum_lambda": 0.5,
-        "momentum_top_n": 5,
-        "frequency": "Mensuel",
-        "transaction_fees": 10,
-    }
-    st.session_state.update(defaults)
-    st.session_state.pop("sensitivity_results", None)
-    st.session_state.pop("sensitivity_signature", None)
+
+    keys = [
+        "capital",
+        "start",
+        "end",
+        "momentum_window",
+        "momentum_lambda",
+        "momentum_top_n",
+        "frequency",
+        "transaction_fees",
+        "sensitivity_results",
+        "sensitivity_signature",
+    ]
+
+    for key in keys:
+        st.session_state.pop(key, None)
 
 
 st.sidebar.button(
     "Réinitialiser les paramètres",
     on_click=reset_parameters,
-    use_container_width=True,
+    width="stretch",
 )
 
 initial_capital = st.sidebar.number_input(

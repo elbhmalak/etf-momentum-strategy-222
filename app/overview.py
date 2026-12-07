@@ -211,7 +211,7 @@ def render_overview(settings):
 
     st.plotly_chart(
         style_chart(fig, height=500),
-        use_container_width=True,
+        width="stretch",
         theme=None,
     )
 
@@ -269,7 +269,7 @@ def render_overview(settings):
             subset=["Maximum drawdown"],
             color="#43265F",
         ),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 

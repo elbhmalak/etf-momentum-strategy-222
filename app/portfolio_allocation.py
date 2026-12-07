@@ -243,7 +243,7 @@ def render_portfolio_allocation(settings):
 
         st.plotly_chart(
             style_chart(fig),
-            use_container_width=True,
+            width="stretch",
             theme=None,
         )
 
@@ -270,7 +270,7 @@ def render_portfolio_allocation(settings):
 
         st.plotly_chart(
             style_chart(fig),
-            use_container_width=True,
+            width="stretch",
             theme=None,
         )
 
@@ -319,7 +319,7 @@ def render_portfolio_allocation(settings):
 
     st.plotly_chart(
         style_chart(fig, height=470),
-        use_container_width=True,
+        width="stretch",
         theme=None,
     )
 
@@ -353,7 +353,7 @@ def render_portfolio_allocation(settings):
             vmin=0,
             vmax=1,
         ),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 

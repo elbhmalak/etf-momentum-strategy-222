@@ -83,7 +83,7 @@ def show_chart(fig, height=430):
 
     st.plotly_chart(
         style_chart(fig, height=height),
-        use_container_width=True,
+        width="stretch",
         theme=None,
     )
 
@@ -785,7 +785,7 @@ def render_risk_costs(settings):
                 name: "{:.2%}"
                 for name in results
             }),
-            use_container_width=True,
+            width="stretch",
             hide_index=True,
         )
 
@@ -837,7 +837,7 @@ def render_risk_costs(settings):
             },
             na_rep="—",
         ),
-        use_container_width=True,
+        width="stretch",
         hide_index=True,
     )
 

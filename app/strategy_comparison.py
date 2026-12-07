@@ -168,7 +168,7 @@ def render_strategy_comparison(settings):
 
     st.plotly_chart(
         style_chart(fig, height=350),
-        use_container_width=True,
+        width="stretch",
         theme=None,
     )
 
@@ -214,7 +214,7 @@ def render_strategy_comparison(settings):
 
     st.plotly_chart(
         style_chart(fig, height=480),
-        use_container_width=True,
+        width="stretch",
         theme=None,
     )
 
@@ -291,7 +291,7 @@ def render_strategy_comparison(settings):
             fig,
             height=max(350, len(heatmap) * 28 + 100),
         ),
-        use_container_width=True,
+        width="stretch",
         theme=None,
     )
 
@@ -366,7 +366,7 @@ def render_strategy_comparison(settings):
 
     st.plotly_chart(
         style_chart(fig, height=470),
-        use_container_width=True,
+        width="stretch",
         theme=None,
     )
 
@@ -456,7 +456,7 @@ def render_strategy_comparison(settings):
             axis=1,
             color="#43265F",
         ),
-        use_container_width=True,
+        width="stretch",
     )
 
     st.download_button(
