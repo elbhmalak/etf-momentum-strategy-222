@@ -4,27 +4,14 @@ Onglet de visualisation des allocations du portefeuille.
 Utilise les stratégies existantes et les données historiques.
 """
 
-import sys
-from pathlib import Path
-
 import streamlit as st
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
 
-# Accès aux modules du projet.
-ROOT_DIR = Path(__file__).resolve().parents[1]
-
-if str(ROOT_DIR) not in sys.path:
-    sys.path.insert(0, str(ROOT_DIR))
-
+from simulation import load_etf_data, calculate_allocations
+from dashboard_utils import style_chart
 from src.data import INVESTMENT_UNIVERSE, ETF_COUNTRY_LABELS
-from src.strategies import (
-    equal_weight_strategy,
-    classical_momentum_strategy,
-    dynamic_momentum_strategy,
-)
-
 
 # ============================================================
 # PALETTE GRAPHIQUE
@@ -46,128 +33,6 @@ COUNTRY_COLORS = [
 TICKERS = sorted(INVESTMENT_UNIVERSE)
 
 COLOR_MAP = dict(zip(TICKERS, COUNTRY_COLORS))
-
-
-# ============================================================
-# CHARGEMENT DES DONNÉES
-# ============================================================
-
-@st.cache_data
-def load_etf_data():
-
-    path = ROOT_DIR / "data" / "raw" / "etf_prices_daily.csv"
-
-    data = pd.read_csv(path, parse_dates=["Date"])
-
-    return data
-
-
-# ============================================================
-# CALCUL DES ALLOCATIONS
-# ============================================================
-
-@st.cache_data
-def calculate_allocations(
-    data,
-    strategy,
-    lookback,
-    lambda_value,
-    top_n,
-    frequency,
-):
-
-    if strategy == "Equal Weight":
-
-        weights = equal_weight_strategy(data)
-
-    elif strategy == "Momentum classique":
-
-        weights = classical_momentum_strategy(
-            data,
-            lookback=lookback,
-            top_n=top_n,
-        )
-
-    else:
-
-        weights = dynamic_momentum_strategy(
-            data,
-            lookback=lookback,
-            lambda_value=lambda_value,
-        )
-
-    weights = weights.copy()
-
-    weights["Date"] = pd.to_datetime(weights["Date"])
-
-    # Harmoniser la période des stratégies.
-    weights = weights.loc[
-        weights["Date"] >= pd.Timestamp("2003-12-01")
-    ]
-
-    # Sélectionner les dates de rebalancement.
-    if frequency == "Trimestriel":
-
-        weights = weights.loc[
-            weights["Date"].dt.month.isin([3, 6, 9, 12])
-        ]
-
-    elif frequency == "Semestriel":
-
-        weights = weights.loc[
-            weights["Date"].dt.month.isin([6, 12])
-        ]
-
-    return weights.sort_values("Date").reset_index(drop=True)
-
-
-# ============================================================
-# STYLE DES GRAPHIQUES
-# ============================================================
-
-def style_chart(fig, height=400):
-
-    fig.update_layout(
-        template="plotly_dark",
-        height=height,
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        font=dict(
-            family="Arial",
-            color="#E8E2F2",
-            size=13,
-        ),
-        margin=dict(l=20, r=20, t=40, b=30),
-        legend=dict(
-            orientation="h",
-            yanchor="bottom",
-            y=1.02,
-            font=dict(
-                color="#E8E2F2",
-                size=12,
-            ),
-        ),
-        hoverlabel=dict(
-            bgcolor="#251B38",
-            bordercolor="#8B5CF6",
-            font_color="#FFFFFF",
-            font_size=13,
-        ),
-    )
-
-    fig.update_xaxes(
-        gridcolor="#302447",
-        tickfont=dict(color="#D1C9E0", size=12),
-        title_font=dict(color="#E8E2F2"),
-    )
-
-    fig.update_yaxes(
-        gridcolor="#302447",
-        tickfont=dict(color="#D1C9E0", size=12),
-        title_font=dict(color="#E8E2F2"),
-    )
-
-    return fig
 
 
 # ============================================================

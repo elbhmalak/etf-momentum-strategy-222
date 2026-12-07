@@ -11,17 +11,10 @@ import pandas as pd
 import streamlit as st
 import plotly.graph_objects as go
 
-from portfolio_allocation import (
-    load_etf_data,
-    style_chart,
+from simulation import (
+    load_etf_data, calculate_simulation, get_comparison_results, BENCHMARK,
 )
-
-from overview import (
-    calculate_simulation,
-    STRATEGY_COLORS,
-)
-
-from strategy_comparison import get_comparison_results
+from dashboard_utils import style_chart, STRATEGY_COLORS
 
 from src.metrics import (
     calculate_metrics,
@@ -32,8 +25,6 @@ from src.metrics import (
 # ============================================================
 # PARAMÈTRES GÉNÉRAUX
 # ============================================================
-
-BENCHMARK = "MSCI Europe"
 
 STRESS_PERIODS = {
     "Crise financière mondiale": (

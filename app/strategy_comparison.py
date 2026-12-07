@@ -11,75 +11,9 @@ import pandas as pd
 import streamlit as st
 import plotly.graph_objects as go
 
-from portfolio_allocation import (
-    load_etf_data,
-    style_chart,
-)
-
-from overview import (
-    calculate_simulation,
-    get_benchmark,
-    STRATEGY_COLORS,
-)
-
-from src.backtest import run_benchmark
+from simulation import get_comparison_results, BENCHMARK
+from dashboard_utils import style_chart, STRATEGY_COLORS
 from src.metrics import calculate_metrics
-
-
-# ============================================================
-# PARAMÈTRES GÉNÉRAUX
-# ============================================================
-
-STRATEGIES = [
-    "Equal Weight",
-    "Momentum classique",
-    "Momentum dynamique",
-]
-
-BENCHMARK = "MSCI Europe"
-
-
-# ============================================================
-# RÉCUPÉRATION DES SIMULATIONS
-# ============================================================
-
-def get_comparison_results(settings):
-
-    data = load_etf_data()
-
-    results = {}
-
-    for strategy in STRATEGIES:
-
-        results[strategy], _ = calculate_simulation(
-            data,
-            strategy,
-            settings["lookback"],
-            (
-                settings["lambda_value"]
-                if strategy == "Momentum dynamique"
-                else 0
-            ),
-            (
-                settings["top_n"]
-                if strategy == "Momentum classique"
-                else 10
-            ),
-            settings["frequency"],
-            settings["start_date"],
-            settings["end_date"],
-            settings["initial_capital"],
-            settings["fees_bps"],
-        )
-
-    results[BENCHMARK] = run_benchmark(
-        get_benchmark(),
-        results["Equal Weight"].index,
-        initial_capital=settings["initial_capital"],
-    )
-
-    return results
-
 
 # ============================================================
 # RENDEMENTS ANNUELS

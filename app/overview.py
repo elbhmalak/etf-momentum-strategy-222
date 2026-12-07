@@ -8,67 +8,9 @@ import streamlit as st
 import pandas as pd
 import plotly.graph_objects as go
 
-from portfolio_allocation import (
-    load_etf_data,
-    calculate_allocations,
-    style_chart,
-)
-
-from src.backtest import run_backtest, run_benchmark
-from src.benchmark_data import load_benchmark_data
+from simulation import get_comparison_results
+from dashboard_utils import style_chart, STRATEGY_COLORS
 from src.metrics import calculate_metrics
-
-
-STRATEGY_COLORS = {
-    "Equal Weight": "#22D3EE",
-    "Momentum classique": "#8B5CF6",
-    "Momentum dynamique": "#EC4899",
-    "MSCI Europe": "#CBD5E1",
-}
-
-
-# ============================================================
-# CALCUL DES PERFORMANCES
-# ============================================================
-
-@st.cache_data(show_spinner=False)
-def calculate_simulation(
-    data,
-    strategy,
-    lookback,
-    lambda_value,
-    top_n,
-    frequency,
-    start_date,
-    end_date,
-    initial_capital,
-    fees_bps,
-):
-
-    weights = calculate_allocations(
-        data,
-        strategy,
-        lookback,
-        lambda_value,
-        top_n,
-        frequency,
-    )
-
-    return run_backtest(
-        data,
-        weights,
-        start_date=start_date,
-        end_date=end_date,
-        initial_capital=initial_capital,
-        transaction_cost_bps=fees_bps,
-    )
-
-
-@st.cache_data
-def get_benchmark():
-
-    return load_benchmark_data()
-
 
 # ============================================================
 # PAGE OVERVIEW
@@ -77,12 +19,6 @@ def get_benchmark():
 def render_overview(settings):
 
     initial_capital = settings["initial_capital"]
-    start_date = settings["start_date"]
-    end_date = settings["end_date"]
-    lookback = settings["lookback"]
-    lambda_value = settings["lambda_value"]
-    top_n = settings["top_n"]
-    frequency = settings["frequency"]
     fees_bps = settings["fees_bps"]
 
     st.markdown(
@@ -114,36 +50,7 @@ def render_overview(settings):
 
         with st.spinner("Calcul des performances historiques..."):
 
-            data = load_etf_data()
-
-            results = {}
-
-            for strategy in [
-                "Equal Weight",
-                "Momentum classique",
-                "Momentum dynamique",
-            ]:
-
-                results[strategy], _ = calculate_simulation(
-                    data,
-                    strategy,
-                    lookback,
-                    lambda_value if strategy == "Momentum dynamique" else 0,
-                    top_n if strategy == "Momentum classique" else 10,
-                    frequency,
-                    start_date,
-                    end_date,
-                    initial_capital,
-                    fees_bps,
-                )
-
-            benchmark = get_benchmark()
-
-            results["MSCI Europe"] = run_benchmark(
-                benchmark,
-                results["Equal Weight"].index,
-                initial_capital=initial_capital,
-            )
+            results = get_comparison_results(settings)
 
             benchmark_returns = results["MSCI Europe"]["Return"]
 

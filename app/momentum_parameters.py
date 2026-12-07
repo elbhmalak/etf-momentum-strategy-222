@@ -11,12 +11,8 @@ import pandas as pd
 import streamlit as st
 import plotly.graph_objects as go
 
-from portfolio_allocation import (
-    load_etf_data,
-    style_chart,
-)
-
-from overview import calculate_simulation
+from simulation import load_etf_data, calculate_simulation, FREQUENCIES
+from dashboard_utils import style_chart
 from src.metrics import calculate_metrics
 
 
@@ -31,11 +27,6 @@ LAMBDA_VALUES = [
 
 MOMENTUM_WINDOWS = [1, 3, 6, 12]
 
-FREQUENCIES = [
-    "Mensuel",
-    "Trimestriel",
-    "Semestriel",
-]
 
 METRIC_OPTIONS = {
     "Rendement annualisé": "Annualized return",

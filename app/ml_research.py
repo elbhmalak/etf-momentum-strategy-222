@@ -2,7 +2,7 @@
 import pandas as pd
 import streamlit as st
 import plotly.graph_objects as go
-from portfolio_allocation import style_chart
+from dashboard_utils import style_chart
 
 FIXED = pd.DataFrame([
     ('Zéro (EW)', 2.8199, 0, None, None),

@@ -1,7 +1,4 @@
 import streamlit as st
-import pandas as pd
-import numpy as np
-import plotly.graph_objects as go
 
 
 # ============================================================
@@ -308,6 +305,30 @@ st.sidebar.markdown("## ✦ Configuration")
 
 st.sidebar.caption("Paramètres de simulation historique")
 
+
+def reset_parameters():
+    """Rétablir les paramètres initiaux sans changer la page active."""
+    defaults = {
+        "capital": 100000,
+        "start": date(2004, 1, 1),
+        "end": date(2025, 12, 31),
+        "momentum_window": 12,
+        "momentum_lambda": 0.5,
+        "momentum_top_n": 5,
+        "frequency": "Mensuel",
+        "transaction_fees": 10,
+    }
+    st.session_state.update(defaults)
+    st.session_state.pop("sensitivity_results", None)
+    st.session_state.pop("sensitivity_signature", None)
+
+
+st.sidebar.button(
+    "Réinitialiser les paramètres",
+    on_click=reset_parameters,
+    use_container_width=True,
+)
+
 initial_capital = st.sidebar.number_input(
     "Capital initial (USD)",
     min_value=1000,
@@ -405,7 +426,7 @@ st.sidebar.markdown(
 # VALIDATION DES PARAMÈTRES
 # ============================================================
 
-if start_date >= end_date:
+if page != "Machine Learning Research" and start_date >= end_date:
 
     st.error(
         "La date de début doit être antérieure "
