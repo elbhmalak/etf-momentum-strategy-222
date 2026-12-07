@@ -262,6 +262,7 @@ from datetime import date
 
 from portfolio_allocation import render_portfolio_allocation
 from overview import render_overview
+from strategy_comparison import render_strategy_comparison
 
 
 st.sidebar.markdown("## ✦ Navigation")
@@ -271,6 +272,7 @@ page = st.sidebar.radio(
     [
         "Overview",
         "Portfolio Allocation",
+        "Strategy Comparison",
     ],
     label_visibility="collapsed",
 )
@@ -415,3 +417,7 @@ if page == "Overview":
 elif page == "Portfolio Allocation":
 
     render_portfolio_allocation(settings)
+
+elif page == "Strategy Comparison":
+
+    render_strategy_comparison(settings)
