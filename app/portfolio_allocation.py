@@ -174,7 +174,7 @@ def style_chart(fig, height=400):
 # AFFICHAGE DE L'ONGLET
 # ============================================================
 
-def render_portfolio_allocation():
+def render_portfolio_allocation(settings):
 
     st.markdown(
         '<div class="header-label">PORTFOLIO ANALYTICS</div>',
@@ -197,7 +197,9 @@ def render_portfolio_allocation():
     # PARAMÈTRES INTERACTIFS
     # --------------------------------------------------------
 
-    st.sidebar.markdown("## ✦ Configuration")
+    st.sidebar.markdown("---")
+
+    st.sidebar.markdown("## ✦ Allocation")
 
     strategy = st.sidebar.selectbox(
         "Stratégie",
@@ -207,43 +209,13 @@ def render_portfolio_allocation():
             "Momentum dynamique",
         ],
         index=2,
+        key="allocation_strategy",
     )
 
-    lookback = 12
-    lambda_value = 0.5
-    top_n = 10
-
-    if strategy != "Equal Weight":
-
-        lookback = st.sidebar.selectbox(
-            "Fenêtre Momentum (mois)",
-            [1, 3, 6, 12],
-            index=3,
-        )
-
-    if strategy == "Momentum dynamique":
-
-        lambda_value = st.sidebar.slider(
-            "Sensibilité Momentum — λ",
-            min_value=0.0,
-            max_value=2.0,
-            value=0.5,
-            step=0.05,
-        )
-
-    if strategy == "Momentum classique":
-
-        top_n = st.sidebar.slider(
-            "Nombre d'ETF sélectionnés",
-            min_value=1,
-            max_value=10,
-            value=5,
-        )
-
-    frequency = st.sidebar.selectbox(
-        "Rebalancement",
-        ["Mensuel", "Trimestriel", "Semestriel"],
-    )
+    lookback = settings["lookback"]
+    lambda_value = settings["lambda_value"]
+    top_n = settings["top_n"]
+    frequency = settings["frequency"]
 
     # --------------------------------------------------------
     # CALCUL DES POIDS
@@ -266,7 +238,23 @@ def render_portfolio_allocation():
 
         st.error(f"Impossible de calculer les allocations : {error}")
         return
+    # Limiter l'historique à la période sélectionnée,
+    # en conservant le dernier signal antérieur au début.
+    start = pd.Timestamp(settings["start_date"])
+    end = pd.Timestamp(settings["end_date"])
 
+    previous_signal = weights.loc[
+        weights["Date"] < start
+    ].tail(1)
+
+    period_weights = weights.loc[
+        weights["Date"].between(start, end)
+    ]
+
+    weights = pd.concat(
+        [previous_signal, period_weights],
+        ignore_index=True,
+    )
     if weights.empty:
 
         st.warning("Aucune allocation disponible.")
