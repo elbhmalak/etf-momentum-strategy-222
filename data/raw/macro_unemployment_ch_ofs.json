@@ -1,0 +1,1435 @@
+{
+  "dataStatus": "12.11.2026",
+  "data": [
+    {
+      "category": "grossValues",
+      "date": "01.01.1991",
+      "value": 1.7855
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.1991",
+      "value": 1.9127
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.1991",
+      "value": 2.2378
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.1991",
+      "value": 2.2801
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.1992",
+      "value": 2.9454
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.1992",
+      "value": 3.0251
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.1992",
+      "value": 3.6774
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.1992",
+      "value": 3.729
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.1993",
+      "value": 4.2709
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.1993",
+      "value": 3.9998
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.1993",
+      "value": 4.8308
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.1993",
+      "value": 4.6194
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.1994",
+      "value": 4.8688
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.1994",
+      "value": 4.1744
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.1994",
+      "value": 4.5792
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.1994",
+      "value": 4.1378
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.1995",
+      "value": 4.2882
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.1995",
+      "value": 3.5802
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.1995",
+      "value": 3.7777
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.1995",
+      "value": 3.6678
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.1996",
+      "value": 4.1048
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.1996",
+      "value": 3.9643
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.1996",
+      "value": 4.4048
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.1996",
+      "value": 4.3048
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.1997",
+      "value": 5.1211
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.1997",
+      "value": 4.4416
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.1997",
+      "value": 4.9699
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.1997",
+      "value": 4.4884
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.1998",
+      "value": 4.6416
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.1998",
+      "value": 3.84
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.1998",
+      "value": 4.089
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.1998",
+      "value": 3.627
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.1999",
+      "value": 3.7061
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.1999",
+      "value": 3.2851
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.1999",
+      "value": 3.5105
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.1999",
+      "value": 3.2375
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2000",
+      "value": 3.3866
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2000",
+      "value": 2.86
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2000",
+      "value": 3.2894
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2000",
+      "value": 3.0128
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2001",
+      "value": 2.9317
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2001",
+      "value": 2.6795
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2001",
+      "value": 2.8429
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2001",
+      "value": 2.6362
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2002",
+      "value": 3.2387
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2002",
+      "value": 3.1465
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2002",
+      "value": 3.7864
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2002",
+      "value": 3.8804
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2003",
+      "value": 4.6968
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2003",
+      "value": 4.4303
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2003",
+      "value": 5.0176
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2003",
+      "value": 4.8862
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2004",
+      "value": 5.2697
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2004",
+      "value": 4.6445
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2004",
+      "value": 5.3217
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2004",
+      "value": 4.9921
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2005",
+      "value": 5.0968
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2005",
+      "value": 5.1026
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2005",
+      "value": 5.0428
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2005",
+      "value": 5.0059
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2006",
+      "value": 4.7386
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2006",
+      "value": 4.5925
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2006",
+      "value": 4.5106
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2006",
+      "value": 4.4867
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2007",
+      "value": 4.3573
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2007",
+      "value": 4.189
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2007",
+      "value": 4.093
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2007",
+      "value": 3.9911
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2008",
+      "value": 3.9094
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2008",
+      "value": 3.8534
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2008",
+      "value": 3.8577
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2008",
+      "value": 3.9421
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2009",
+      "value": 4.2761
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2009",
+      "value": 4.7209
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2009",
+      "value": 4.9607
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2009",
+      "value": 5.0895
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2010",
+      "value": 5.3951
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2010",
+      "value": 4.6412
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2010",
+      "value": 4.9219
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2010",
+      "value": 4.2767
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2011",
+      "value": 4.6809
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2011",
+      "value": 3.9371
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2011",
+      "value": 4.6072
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2011",
+      "value": 4.4113
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2012",
+      "value": 4.5535
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2012",
+      "value": 4.0644
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2012",
+      "value": 4.6556
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2012",
+      "value": 4.6876
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2013",
+      "value": 5.1375
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2013",
+      "value": 4.5255
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2013",
+      "value": 4.8884
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2013",
+      "value": 4.4386
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2014",
+      "value": 5.3158
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2014",
+      "value": 4.6602
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2014",
+      "value": 5.0508
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2014",
+      "value": 4.289
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2015",
+      "value": 4.7248
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2015",
+      "value": 4.4391
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2015",
+      "value": 5.1574
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2015",
+      "value": 4.8783
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2016",
+      "value": 5.3395
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2016",
+      "value": 4.6261
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2016",
+      "value": 5.108
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2016",
+      "value": 4.5991
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2017",
+      "value": 5.2676
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2017",
+      "value": 4.395
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2017",
+      "value": 4.9828
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2017",
+      "value": 4.5425
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2018",
+      "value": 5.2251
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2018",
+      "value": 4.6186
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2018",
+      "value": 4.4164
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2018",
+      "value": 4.5958
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2019",
+      "value": 4.9355
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2019",
+      "value": 4.1681
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2019",
+      "value": 4.5717
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2019",
+      "value": 3.9029
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2020",
+      "value": 4.4947
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2020",
+      "value": 4.582
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2020",
+      "value": 5.2506
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2020",
+      "value": 4.9333
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2021",
+      "value": 5.7963
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2021",
+      "value": 5.0009
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2021",
+      "value": 5.0102
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2021",
+      "value": 4.2523
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2022",
+      "value": 4.5011
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2022",
+      "value": 3.9755
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2022",
+      "value": 4.0364
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2022",
+      "value": 3.9784
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2023",
+      "value": 4.1725
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2023",
+      "value": 3.7329
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2023",
+      "value": 4.2686
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2023",
+      "value": 3.9982
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2024",
+      "value": 4.2725
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2024",
+      "value": 3.9957
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2024",
+      "value": 4.737
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2024",
+      "value": 4.3622
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2025",
+      "value": 4.7001
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2025",
+      "value": 4.6255
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2025",
+      "value": 5.0827
+    },
+    {
+      "category": "grossValues",
+      "date": "01.10.2025",
+      "value": 4.9523
+    },
+    {
+      "category": "grossValues",
+      "date": "01.01.2026",
+      "value": 5.1757
+    },
+    {
+      "category": "grossValues",
+      "date": "01.04.2026",
+      "value": 4.8766
+    },
+    {
+      "category": "grossValues",
+      "date": "01.07.2026",
+      "value": 5.561
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.1991",
+      "value": 1.6962
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.1991",
+      "value": 2.045
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.1991",
+      "value": 2.1506
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.1991",
+      "value": 2.3478
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.1992",
+      "value": 2.7959
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.1992",
+      "value": 3.2343
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.1992",
+      "value": 3.5381
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.1992",
+      "value": 3.8378
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.1993",
+      "value": 4.0513
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.1993",
+      "value": 4.2793
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.1993",
+      "value": 4.6481
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.1993",
+      "value": 4.7533
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.1994",
+      "value": 4.6177
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.1994",
+      "value": 4.468
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.1994",
+      "value": 4.4062
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.1994",
+      "value": 4.2547
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.1995",
+      "value": 4.0675
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.1995",
+      "value": 3.8356
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.1995",
+      "value": 3.635
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.1995",
+      "value": 3.7658
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.1996",
+      "value": 3.8964
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.1996",
+      "value": 4.2496
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.1996",
+      "value": 4.238
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.1996",
+      "value": 4.4182
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.1997",
+      "value": 4.8595
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.1997",
+      "value": 4.7624
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.1997",
+      "value": 4.7828
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.1997",
+      "value": 4.6093
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.1998",
+      "value": 4.4022
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.1998",
+      "value": 4.112
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.1998",
+      "value": 3.9391
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.1998",
+      "value": 3.7289
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.1999",
+      "value": 3.5118
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.1999",
+      "value": 3.515
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.1999",
+      "value": 3.3831
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.1999",
+      "value": 3.3308
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2000",
+      "value": 3.2081
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2000",
+      "value": 3.0603
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2000",
+      "value": 3.169
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2000",
+      "value": 3.0984
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2001",
+      "value": 2.779
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2001",
+      "value": 2.8687
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2001",
+      "value": 2.7367
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2001",
+      "value": 2.7102
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2002",
+      "value": 3.0717
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2002",
+      "value": 3.3685
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2002",
+      "value": 3.6456
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2002",
+      "value": 3.9884
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2003",
+      "value": 4.4541
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2003",
+      "value": 4.7426
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2003",
+      "value": 4.8306
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2003",
+      "value": 5.0277
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2004",
+      "value": 4.9949
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2004",
+      "value": 4.9665
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2004",
+      "value": 5.124
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2004",
+      "value": 5.1465
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2005",
+      "value": 5.0968
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2005",
+      "value": 5.1026
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2005",
+      "value": 5.0428
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2005",
+      "value": 5.0059
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2006",
+      "value": 4.7386
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2006",
+      "value": 4.5925
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2006",
+      "value": 4.5106
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2006",
+      "value": 4.4867
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2007",
+      "value": 4.3573
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2007",
+      "value": 4.189
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2007",
+      "value": 4.093
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2007",
+      "value": 3.9911
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2008",
+      "value": 3.9094
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2008",
+      "value": 3.8534
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2008",
+      "value": 3.8577
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2008",
+      "value": 3.9421
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2009",
+      "value": 4.2761
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2009",
+      "value": 4.7209
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2009",
+      "value": 4.9607
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2009",
+      "value": 5.0895
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2010",
+      "value": 5.1215
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2010",
+      "value": 4.9648
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2010",
+      "value": 4.7383
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2010",
+      "value": 4.3987
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2011",
+      "value": 4.442
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2011",
+      "value": 4.2083
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2011",
+      "value": 4.4294
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2011",
+      "value": 4.5537
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2012",
+      "value": 4.3174
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2012",
+      "value": 4.3359
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2012",
+      "value": 4.472
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2012",
+      "value": 4.8571
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2013",
+      "value": 4.8686
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2013",
+      "value": 4.8162
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2013",
+      "value": 4.6898
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2013",
+      "value": 4.6238
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2014",
+      "value": 5.0248
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2014",
+      "value": 4.9551
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2014",
+      "value": 4.8372
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2014",
+      "value": 4.4959
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2015",
+      "value": 4.4508
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2015",
+      "value": 4.7161
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2015",
+      "value": 4.9331
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2015",
+      "value": 5.1479
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2016",
+      "value": 5.0056
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2016",
+      "value": 4.9169
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2016",
+      "value": 4.8812
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2016",
+      "value": 4.874
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2017",
+      "value": 4.9311
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2017",
+      "value": 4.6579
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2017",
+      "value": 4.7646
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2017",
+      "value": 4.8317
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2018",
+      "value": 4.8862
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2018",
+      "value": 4.8794
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2018",
+      "value": 4.2242
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2018",
+      "value": 4.9012
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2019",
+      "value": 4.6252
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2019",
+      "value": 4.3774
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2019",
+      "value": 4.3798
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2019",
+      "value": 4.1632
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2020",
+      "value": 4.2237
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2020",
+      "value": 4.8005
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2020",
+      "value": 5.0298
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2020",
+      "value": 5.2387
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2021",
+      "value": 5.4837
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2021",
+      "value": 5.2348
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2021",
+      "value": 4.7933
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2021",
+      "value": 4.4859
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2022",
+      "value": 4.2856
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2022",
+      "value": 4.1718
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2022",
+      "value": 3.8546
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2022",
+      "value": 4.1575
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2023",
+      "value": 4.0076
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2023",
+      "value": 3.9252
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2023",
+      "value": 4.0671
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2023",
+      "value": 4.1472
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2024",
+      "value": 4.1296
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2024",
+      "value": 4.2146
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2024",
+      "value": 4.4997
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2024",
+      "value": 4.5
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2025",
+      "value": 4.5702
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2025",
+      "value": 4.8861
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2025",
+      "value": 4.8113
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.10.2025",
+      "value": 5.1034
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.01.2026",
+      "value": 5.0463
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.04.2026",
+      "value": 5.1497
+    },
+    {
+      "category": "seasonallyAdjustedValues",
+      "date": "01.07.2026",
+      "value": 5.2597
+    }
+  ]
+}
