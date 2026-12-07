@@ -263,6 +263,7 @@ from datetime import date
 from portfolio_allocation import render_portfolio_allocation
 from overview import render_overview
 from strategy_comparison import render_strategy_comparison
+from momentum_parameters import render_momentum_parameters
 
 
 st.sidebar.markdown("## ✦ Navigation")
@@ -273,6 +274,7 @@ page = st.sidebar.radio(
         "Overview",
         "Portfolio Allocation",
         "Strategy Comparison",
+        "Momentum & Parameters",
     ],
     label_visibility="collapsed",
 )
@@ -421,3 +423,7 @@ elif page == "Portfolio Allocation":
 elif page == "Strategy Comparison":
 
     render_strategy_comparison(settings)
+
+elif page == "Momentum & Parameters":
+
+    render_momentum_parameters(settings)
